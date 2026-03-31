@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Manrope", sans-serif;
+
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: #ffffff;
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-tertiary: #a72d51;
+  --color-tertiary-container: #c74668;
+  --color-tertiary-fixed: #ffd9de;
+  --color-on-tertiary-fixed: #3f0016;
+
+  --color-surface: var(--surface);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  
+  --color-outline-variant: #bdcaba;
+}
+
+:root {
+  --primary: #006b2c;
+  --primary-container: #00873a;
+  --secondary: #3b6842;
+  --secondary-container: #baecbc;
+  --on-secondary-container: #406c46;
+  --surface: #f9f9f6;
+  --surface-container-low: #f4f4f1;
+  --surface-container: #eeeeeb;
+  --surface-container-high: #e8e8e5;
+  --surface-container-highest: #e2e3e0;
+  --surface-container-lowest: #ffffff;
+  --on-surface: #1a1c1b;
+  --on-surface-variant: #3e4a3d;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body antialiased transition-colors duration-500;
+    background-image: radial-gradient(var(--on-surface-variant) 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+}
+
+.glass-header {
+  @apply bg-surface/80 backdrop-blur-xl;
+}
+
+.subtle-dot-grid {
+  background-image: radial-gradient(rgba(26, 28, 27, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dashed-line {
+  background-image: linear-gradient(to right, #bdcaba 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: bottom;
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+}
+
+.pulse-dot {
+  box-shadow: 0 0 0 0 rgba(167, 45, 81, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(167, 45, 81, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(167, 45, 81, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(167, 45, 81, 0); }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
